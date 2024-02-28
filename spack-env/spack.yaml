@@ -1,0 +1,7 @@
+spack:
+  specs:
+  - eccodes
+  - eigen
+  view: true
+  concretizer:
+    unify: true

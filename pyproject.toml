@@ -1,0 +1,25 @@
+[build-system]
+requires = ["scikit-build-core >=0.4.3", "nanobind >=1.3.2"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "eccodes_nb"
+version = "0.1.0"
+description = "Python bindings for eccodes using nanobind"
+requires-python = ">=3.8"
+authors = [{name = "Christian Kanesan", email = "cfkanesan@gmail.com"}]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+nanobind = "^1.9.2"
+
+[tool.scikit-build]
+# Protect the configuration against future changes in scikit-build-core
+minimum-version = "0.4"
+
+# Setuptools-style build caching in a local directory
+build-dir = "build/{wheel_tag}"
+
+# Build stable ABI wheels for CPython 3.12+
+wheel.py-api = "cp312"

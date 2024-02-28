@@ -1,0 +1,17 @@
+[[package]]
+name = "nanobind"
+version = "1.9.2"
+description = "nanobind: tiny and efficient C++/Python bindings"
+category = "main"
+optional = false
+python-versions = "*"
+
+[metadata]
+lock-version = "1.1"
+python-versions = "^3.10"
+content-hash = "d056b285493022bf70671d32d622c2d11201e5763a3ea520b8f0035752b8c4c7"
+
+[metadata.files]
+nanobind = [
+    {file = "nanobind-1.9.2-py3-none-any.whl", hash = "sha256:137ba9e75cc6b2e5d92c2acb9810beaa079b9c8e5d68c581b4f90d626d79358c"},
+]

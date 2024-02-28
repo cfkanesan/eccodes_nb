@@ -1,0 +1,4 @@
+.vscode
+build/
+spack-env/.spack-env
+spack-env/spack.lock
