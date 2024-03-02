@@ -10,9 +10,18 @@ requires-python = ">=3.8"
 authors = [{name = "Christian Kanesan", email = "cfkanesan@gmail.com"}]
 readme = "README.md"
 
+[tool.poetry]
+package-mode = false
+
 [tool.poetry.dependencies]
 python = "^3.10"
-nanobind = "^1.9.2"
+ipykernel = "^6.29"
+nanobind = "^1.9"
+numpy = "^1.26"
+matplotlib = "*"
+scikit-build-core = {version = "^0.8", extras = ["pyproject"]}
+pandas = "*"
+xarray = "*"
 
 [tool.scikit-build]
 # Protect the configuration against future changes in scikit-build-core
@@ -23,3 +32,6 @@ build-dir = "build/{wheel_tag}"
 
 # Build stable ABI wheels for CPython 3.12+
 wheel.py-api = "cp312"
+
+[tool.scikit-build.cmake.define]
+CMAKE_PREFIX_PATH = "spack-env/.spack-env/view"

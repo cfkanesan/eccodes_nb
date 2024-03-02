@@ -2,3 +2,6 @@
 build/
 spack-env/.spack-env
 spack-env/spack.lock
+*.pyc
+*.whl
+

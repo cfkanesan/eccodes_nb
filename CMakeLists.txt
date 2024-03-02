@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.15...3.27)
 project(eccodes-nanobind)
-find_package(Python 3.8 COMPONENTS Interpreter Development.Module REQUIRED)
+
+# Try to import all Python components potentially needed by nanobind
+find_package(Python 3.8
+  REQUIRED COMPONENTS Interpreter Development.Module
+  OPTIONAL_COMPONENTS Development.SABIModule)
 
 if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build." FORCE)

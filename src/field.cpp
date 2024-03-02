@@ -37,10 +37,10 @@ void set_double(codes_handle *h, const std::string &key, double value) {
 }
 
 std::string get_bytes(const codes_handle *h, const std::string &key) {
-    unsigned char result[512];
-    size_t length;
+    size_t length = 255;
+    unsigned char result[length];
     check(codes_get_bytes(h, key.c_str(), result, &length));
-    return {reinterpret_cast<char *>(result), length};
+    return {reinterpret_cast<char *>(result), length - 1};
 }
 
 void set_bytes(codes_handle *h, const std::string &key,
@@ -51,11 +51,10 @@ void set_bytes(codes_handle *h, const std::string &key,
 }
 
 std::string get_string(const codes_handle *h, const std::string &key) {
-    size_t length;
-    check(codes_get_size(h, key.c_str(), &length));
+    size_t length = 255;
     char result[length];
     check(codes_get_string(h, key.c_str(), result, &length));
-    return {result, length};
+    return {result, length - 1};
 }
 
 void set_string(codes_handle *h, const std::string &key,
@@ -113,6 +112,11 @@ Array get_array(const codes_handle *h, const std::string &key) {
 
     return Eigen::Map<Array>(values, size);
 }
+
+void set_array(codes_handle *h, const std::string &key, const Array &values) {
+    check(codes_set_double_array(h, key.c_str(), values.data(), values.size()));
+}
+
 }  // namespace
 
 namespace eccodes_nb {
@@ -122,6 +126,10 @@ Field::Field(const std::string &msg)
                                                  msg.length())) {}
 
 Field::Field(HandlePtr handle) : handle_(std::move(handle)) {}
+
+void Field::set_values(const Array &values) {
+    return set_array(handle_.get(), "values", values);
+}
 
 Array Field::get_values() { return get_array(handle_.get(), "values"); }
 
