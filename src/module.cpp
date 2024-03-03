@@ -16,9 +16,15 @@ using namespace nb::literals;
 using eccodes_nb::Field;
 using eccodes_nb::Reader;
 
+auto make_field(const nb::bytes& msg) {
+    std::string s{msg.c_str(), msg.size()};
+    return Field{s};
+}
+
 NB_MODULE(_eccodes_nb, m) {
+    m.def("make_field", &make_field);
+
     nb::class_<Field>(m, "Field")
-        .def(nb::init<const std::string&>())
         .def("get_values", &Field::get_values)
         .def("get_latitudes", &Field::get_latitudes)
         .def("get_longitudes", &Field::get_longitudes)
