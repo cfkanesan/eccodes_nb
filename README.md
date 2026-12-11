@@ -1,5 +1,7 @@
 # eccodes-nanobind
 
+Unofficial Python bindings for eccodes based on nanobind. This repo is not affiliated with ECMWF nor Meteoswiss. 
+
 ## Installation
 
     spack env activate -p spack-env
